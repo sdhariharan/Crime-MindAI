@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  /* ---- Case-file / tactical ops palette ---- */
+  --color-ink-950: #06080b;
+  --color-ink-900: #0a0e13;
+  --color-ink-850: #0d1218;
+  --color-ink-800: #121821;
+  --color-ink-700: #1a222d;
+  --color-ink-600: #26313f;
+  --color-ink-500: #3a4a5c;
+  --color-ink-400: #5c6f83;
+  --color-ink-300: #8a9aac;
+  --color-ink-200: #b7c2cf;
+  --color-ink-100: #dde3e9;
+
+  --color-brass-500: #c08a34;
+  --color-brass-400: #d6a24e;
+  --color-brass-300: #e6bd76;
+  --color-brass-600: #9c6f28;
+
+  --color-teal-500: #3fb8ac;
+  --color-teal-400: #62cfc3;
+  --color-teal-600: #2d8f85;
+
+  --color-alert-500: #e5484d;
+  --color-alert-400: #f2696d;
+
+  --font-display: "Barlow Condensed", "Inter", sans-serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background-color: var(--color-ink-950);
+  color: var(--color-ink-100);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--color-brass-500);
+  color: var(--color-ink-950);
+}
+
+/* Scrollbars: quiet, tactical */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink-600) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: var(--color-ink-600);
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-ticker {
+  animation: ticker-scroll 38s linear infinite;
+}
+
+@keyframes blink-caret {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.animate-caret {
+  animation: blink-caret 1s step-end infinite;
+}
+
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brass-400);
+  outline-offset: 2px;
+}
